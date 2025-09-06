@@ -537,8 +537,13 @@ export default React.memo(function Canvas({
         history.save(drawing, 'Start move');
         setHasSavedMove(true);
       }
-      const dx = x - dragStart.x;
-      const dy = y - dragStart.y;
+      
+      // Use snapped coordinates for live snapping during drag
+      const targetX = s ? s.x : x;
+      const targetY = s ? s.y : y;
+      const dx = targetX - dragStart.x;
+      const dy = targetY - dragStart.y;
+      
       // --- Enhanced: move points, and points of selected lines/circles ---
       // Collect all point IDs to move
       const pointIdsToMove = new Set(selectedElements);
@@ -563,7 +568,7 @@ export default React.memo(function Canvas({
       const mgr = new ConstraintManager(intermediate);
       const solved = mgr.solve();
       setDrawing({ ...solved, constraints: [...mgr.list()] });
-      setDragStart({ x, y });
+      setDragStart({ x: targetX, y: targetY });
     }
   }, [getCoords, trySnap, isDrawing, tempStart, tempCenter, dragStart, selectedElements, points, lines, circles, drawing, currentTool, setDrawing, isPanning, panStart, hasSavedMove, setOffset, setPanStart, setPreviewSnap, setPreviewLine, setPreviewCircle, setDragStart, setHasSavedMove]);
 
@@ -614,20 +619,8 @@ export default React.memo(function Canvas({
       setPreviewCircle(null);
     }
 
-    // final snap on move
+    // finalize move (no additional snapping needed since we do live snapping)
     if (currentTool === 'move' && dragStart) {
-      const s = trySnap(x, y);
-      if (s) {
-        // snap all selected points by the difference from their current state
-        const firstId = selectedElements.find(id => points.some(p => p.id === id));
-        if (firstId) {
-          const first = points.find(p => p.id === firstId)!;
-          // current first.x already includes all intermediate moves
-          const dxSnap = s.x - first.x;
-          const dySnap = s.y - first.y;
-          onElementMove(selectedElements, dxSnap, dySnap);
-        }
-      }
       setDragStart(null);
       setHasSavedMove(false);
     }
