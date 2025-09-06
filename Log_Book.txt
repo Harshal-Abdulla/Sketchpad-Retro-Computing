@@ -1,0 +1,64 @@
+23/10/24 - Referring Sketchpad : A man machine graphical communication system : Ivan Sutherland, 2003 and Youtube videos.
+06//11/24 - Referring from the report.
+13/11/24 - Diving deeper and researching, History of Sketchpad.
+27/11/24 - Background Research and started initial coding with HTML Canvas, CSS3 and JavaScript.
+	 - Rough Sketchpad canvas is build where we can draw normally.
+4/12/24 - Some changes is made and allowed the user to draw straight line and save the line in the canvas without refreshing each time.
+	- Clear canvas button is added.
+	- Font styles and text width are changed.
+	- Functions were added.
+	- Rubber band effect for the lines where added so that the user can choose the size of line segments.
+	- (initial commit)
+11/12/24 - new buttons introduced; Make Parallel, Make Perpendicular
+         - js and css added for new buttons and their functionalities
+         - moved the buttons to left and changed the color
+	 - at a time 2 lines can be made to parallel or perpendicular
+
+13/03/25 - Interim report
+
+19/03/25 - CRT theme implemented
+		 - button alignments and selection improvements
+
+20/03/25 - Implemented dynamic constraint satisfaction during dragging. 
+         - Fixed flipping issues.
+		 - First selected line remains fixed while others adjust accordingly.
+23/04/25 - Coverting to project to new framework - Nextjs
+24/04/25 - Implemented a new model ie; the paper and simulator in 2 webpages
+		 - pushed the initial conversion to new branch nextjs1
+25/04/25 - 
+		1. Created the type system for all drawing elements (points, lines, circles, instances)
+		2. Built the Canvas component with:
+   			- Line and circle drawing 
+   			- Selection and moving of elements
+   			- Pseudo pen location with snapping to existing elements
+
+		3. Implemented the UI components:
+   			- Tool panel for selecting drawing modes
+   			- Constraint panel for future constraint application
+   			- Command buttons for drawing operations
+
+		4. Connected everything in a main simulator page with proper layout
+
+		5. Pushed to new branch nextjs2
+
+26/04/25 - Basic drawing functionality (lines, circles)
+		- Selection and modification of elements
+		- Pseudo-pen location with snapping (like Sutherland's original)
+		- Constraint system with 10 constraint types
+		- Two-tier constraint solver (direct + relaxation)
+		- lots of bugs needed to be fixed
+		- pushing to nextjsbugs branch
+27/04/25 - CRT/Retro UI improvements and constraint overlay polish.
+    	- Modularized and refined ConstraintTypeToolbar (now with CRT look, keyboard-accessible, and scanlines).
+    	- Implemented CRT glow highlight for selected points, lines, and circles on the canvas.
+    	- Constraint overlays/icons (↔, =, ∥, ⊥) now show for all constraint types and update live.
+    	- Verified undo/redo, move tool, and all core interactions with retro highlights and overlays.
+    	- Codebase is now fully modular and ready for final feature push and UI polish.
+    	- All “UI foundation” tasks completed—pending: solver logic for equalLength, parallel, perpendicular constraints, and infinite canvas.
+    	- Pushed to branch: `nextjs-ui8`
+
+
+
+
+01/07/25- Polishing and bug fixing 
+02/07/25 - Testing and fixing
