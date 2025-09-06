@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <Header />
-        <main id="main" className="flex-grow bg-black text-green-400">
+        <main id="main" className="flex-grow bg-black text-green-400 overflow-hidden">
           {children}
         </main>
         <Footer />

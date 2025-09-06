@@ -308,7 +308,7 @@ export default function SimulatorPage() {
   }, [handleZoomIn, handleZoomOut, handleResetZoom, currentTool, handleSaveLoad]);
 
   return (
-    <div className="grid grid-rows-[auto,1fr,auto] h-screen">
+    <div className="h-[calc(100vh-7rem)] overflow-hidden flex flex-col">
       <CommandButtons
         onUndo={handleUndo}
         onRedo={handleRedo}
@@ -321,7 +321,7 @@ export default function SimulatorPage() {
         onZoomOut={handleZoomOut}
         onResetZoom={handleResetZoom}
       />
-      <div className="flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden">
         <ToolPanel
           currentTool={currentTool}
           onToolChange={setCurrentTool}
@@ -349,14 +349,16 @@ export default function SimulatorPage() {
             setOffset={setOffset}
           />
         </div>
+        {/* Constraint Panel moved to right side */}
+        <div className="w-80 border-l border-green-700 overflow-y-auto">
+          <ConstraintPanel
+            constraints={drawing.constraints}
+            selectedElements={selectedIds}
+            onAdd={onAddConstraint}
+            onRemove={onRemoveConstraint}
+          />
+        </div>
       </div>
-      {/* FOOTER */}
-      <ConstraintPanel
-        constraints={drawing.constraints}
-        selectedElements={selectedIds}
-        onAdd={onAddConstraint}
-        onRemove={onRemoveConstraint}
-      />
 
       {/* Save/Load Panel */}
       <SaveLoadPanel
