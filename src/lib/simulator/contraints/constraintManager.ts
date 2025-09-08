@@ -1,4 +1,3 @@
-// src/lib/simulator/constraints/constraintManager.ts
 // Manages constraints and applies direct or relaxation solvers.
 
 import type { DrawingState } from '../types/state';

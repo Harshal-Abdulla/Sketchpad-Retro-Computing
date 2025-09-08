@@ -1,4 +1,3 @@
-// src/app/simulator/page.tsx
 'use client';
 
 import React, { useRef, useState, useCallback, useEffect } from 'react';

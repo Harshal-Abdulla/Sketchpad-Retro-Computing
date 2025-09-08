@@ -1,4 +1,3 @@
-// src/lib/simulator/rectifyUtils.ts
 import { DrawingState } from './types/state';
 import { Point, Line, Circle } from './types/models';
 

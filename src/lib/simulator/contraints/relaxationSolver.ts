@@ -1,4 +1,3 @@
-// src/lib/simulator/constraints/relaxationSolver.ts
 // Iterative relaxation solver for fixedDistance, horizontal, vertical, etc.
 
 import type { DrawingState } from '../types/state';

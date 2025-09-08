@@ -1,4 +1,3 @@
-// src/app/layout.tsx
 // Root layout with skip link, header, footer, and global styles.
 
 import './globals.css';

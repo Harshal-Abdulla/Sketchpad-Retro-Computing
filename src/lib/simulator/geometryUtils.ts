@@ -1,4 +1,3 @@
-// src/lib/simulator/geometryUtils.ts
 
 export interface Vec2 {
   x: number;

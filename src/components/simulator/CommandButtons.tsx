@@ -1,4 +1,3 @@
-// src/components/simulator/CommandButtons.tsx
 'use client';
 
 import React from 'react';

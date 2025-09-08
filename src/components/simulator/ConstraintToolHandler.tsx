@@ -1,4 +1,3 @@
-// src/components/simulator/ConstraintToolHandler.tsx
 'use client';
 
 import React, { useState, useEffect } from 'react';

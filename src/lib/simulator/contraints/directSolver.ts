@@ -1,4 +1,3 @@
-// src/lib/simulator/constraints/directSolver.ts
 // Exact solver for simple constraints (horizontal, vertical, equalLength).
 
 import type { DrawingState } from '../types/state';

@@ -1,4 +1,3 @@
-// src/components/layout/Header.tsx
 // Site header with navigation
 
 'use client';

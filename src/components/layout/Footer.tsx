@@ -1,4 +1,3 @@
-// src/components/layout/Footer.tsx
 // Site footer with attribution
 
 'use client';

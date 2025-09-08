@@ -1,4 +1,3 @@
-// src/components/simulator/SaveLoadPanel.tsx
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';

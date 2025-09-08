@@ -1,4 +1,3 @@
-// src/lib/simulator/constraintUtils.ts
 
 import { DrawingState } from './types/state';
 import { FixedDistanceConstraint } from './types/constraint';

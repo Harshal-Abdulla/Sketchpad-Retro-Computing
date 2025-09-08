@@ -1,4 +1,3 @@
-// src/lib/simulator/historyManager.ts
 
 import type { DrawingState, HistoryEntry } from './types/state';
 

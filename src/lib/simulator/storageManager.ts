@@ -1,4 +1,3 @@
-// src/lib/simulator/storageManager.ts
 // Manages saving, loading, and deleting sketchpads from localStorage
 
 import { DrawingState } from './types/state';

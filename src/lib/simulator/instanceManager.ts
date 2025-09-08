@@ -1,4 +1,3 @@
-// src/lib/simulator/instanceManager.ts
 // (Placeholder) Manages master/instance relationships for Sketchpad. Extend as needed.
 import type { Instance } from './types/models';
 
