@@ -1,57 +1,101 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Sketchpad Retro — Modern Re-implementation of Sutherland’s **Sketchpad (1963)**
 
-## Getting Started
+Short, academic, and practical. This repo recreates the core ideas of Ivan E. Sutherland’s **Sketchpad**—direct manipulation drawing, **constraints**, and reusable **symbols/instances**—in a clean Next.js + React + TypeScript codebase that’s easy to read and extend.
 
-First, run the development server:
+---
+
+## Repository
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://gitlab.cs.nuim.ie/barak-proj-2024/sketchpad-retro.git
+cd sketchpad-retro
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quick Start
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+# Requirements: Node 18+ (or 20+), npm
+npm install
+npm run dev          # launches dev server (Next.js 14.x)
+# open the printed URL (usually http://localhost:3000)
 
-## Learn More
+# Production build (optional)
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What’s Inside (high-level)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```
+src/
+├─ app/                        # Next.js App Router UI
+│  └─ paper/                   # Short pages on Sketchpad’s history & concepts
+├─ components/                 # UI pieces (toolbars, panels)
+├─ lib/
+│  └─ simulator/               # Core drawing/constraint engine
+│     ├─ constraints/          # Parallel, perpendicular, equal length, etc.
+│     ├─ geometry/             # Intersections, projections, distances
+│     ├─ solver/               # Lightweight relaxation + ordered updates
+│     ├─ types/                # models.ts, geometry.ts, state.ts, constraint.ts
+│     ├─ historyManager.ts     # undo/redo
+│     ├─ instanceManager.ts    # symbols/instances + attachers
+│     └─ storageManager.ts     # save/load
+public/
+└─ UCAM-CL-TR-574.pdf          # Sutherland thesis (digitized)
+```
 
-## Deploy on Vercel
+*(Folder names taken from the current repo—keep modules small and well-commented.)*
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Features (concise)
 
-Day 1 Conversion
-# Create the project with specific versions
-npx create-next-app@14.1.0 sketchpad-nextjs
+* **Draw**: points, lines, circles with snapping (endpoints, intersections).
+* **Constrain**: parallel, perpendicular, equal length, point-on-line/circle, horizontal/vertical; quick “rectify” pass.
+* **Solve**: pragmatic **relaxation** loop; when possible, a one-pass ordered update for fast exact results.
+* **Symbols/Instances**: define once, place many; **attachers** make wiring and pattern-building easy.
+* **History & Persistence**: deterministic undo/redo; export/import via storage manager.
+* **Simple UX**: selection/move tools, constraint panel, save/load dialog.
 
-# Install dependencies with the correct versions
-npm install next@14.1.0 react@18.2.0 react-dom@18.2.0
-npm install -D tailwindcss@3.3.5 postcss@8.4.31 autoprefixer@10.4.16 @tailwindcss/typography@0.5.10
+> Suggested keys: `V` Select/Move · `P` Point · `L` Line · `C` Circle · `G` Constrain · `Del` Delete · `Ctrl/⌘+Z` Undo.
 
-# Create necessary directories
-mkdir -p src/components/layout
-mkdir -p src/components/paper
-mkdir -p src/components/simulator
-mkdir -p src/lib/content
-mkdir -p src/lib/simulator
-mkdir -p src/app/paper/chapters
-mkdir -p src/app/simulator
+---
 
-# Start the development server
-npm run dev
+## Historical Notes (why this matters)
 
+* **Sketchpad (1963)** pioneered drawing **directly on a display** (with a light pen), storing **topology** (what is connected to what), and enforcing **constraints** so pictures remain “correct” as you edit.
+* It introduced reusable **symbols/instances** whose master definition updates all copies—an idea that influenced later **object-oriented** design.
+* These concepts underpin modern CAD, vector graphics, and much of today’s GUI thinking.
+
+For the primary source, see **Sutherland, I. E., “Sketchpad: A Man–Machine Graphical Communication System”** (PhD thesis). A digitized copy is included at `public/UCAM-CL-TR-574.pdf`.
+
+---
+
+## Design Principles
+
+* **Clarity over cleverness** — short files, straightforward functions, generous comments.
+* **Composable pieces** — constraints and instances snap together like LEGO.
+* **Pedagogical** — the code is meant to be read, modified, and demoed.
+
+---
+
+## Roadmap (nice-to-have)
+
+* More constraints (tangent, equal angle, fixed radius), richer snapping, grouped transforms, export to clean SVG/PNG.
+
+---
+
+## Contributing
+
+1. Open an issue/PR with a focused change.
+2. Prefer clear naming, tests for geometry/constraints, and a short GIF for UI tweaks.
+3. Add or update a tiny example when introducing a new constraint or tool.
+
+---
+
+## License
+
+MIT — use freely, cite the thesis, and share improvements.

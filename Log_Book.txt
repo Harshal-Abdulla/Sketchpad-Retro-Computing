@@ -62,3 +62,11 @@
 
 01/07/25- Polishing and bug fixing 
 02/07/25 - Testing and fixing
+15/07/25 - Run Time errors fix
+16/07/25 - Rectify tool fix
+20/07/25 - Zoom in/out fix
+22/07/25 - Save and load implemented
+15/08/25 - Many other bug fixes
+20/08/25 - Testing and fixing errors
+08/09/2025 - Final fixes
+09/09/2025 - Made the final code as default
